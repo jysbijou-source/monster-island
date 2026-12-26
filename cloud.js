@@ -16,7 +16,7 @@ const err=e=>say(M[e?.code]||'지금은 안 돼요. 잠시 뒤에 다시 해 주
    set:v=>f.setDoc(r,{j:JSON.stringify(v),at:f.serverTimestamp()}),
    onSnapshot:(ok,no)=>f.onSnapshot(r,{includeMetadataChanges:true},s=>{if(s.metadata.hasPendingWrites)return;ok({exists:s.exists(),data:()=>JSON.parse(s.data().j),metadata:{fromCache:s.metadata.fromCache}})},no)}}})});
  u.onAuthStateChanged(auth,x=>{box.hidden=!!x;if(x)ready({uid:x.uid,db:wrap(x.uid)})});
- window.famOut=async()=>{await u.signOut(auth);for(const k of['saehakgi-v1','saehakgi-parent','saehakgi-seen'])localStorage.removeItem(k);location.reload()};
+ window.famOut=async()=>{await u.signOut(auth);for(const k of['saehakgi-v1','saehakgi-parent','saehakgi-photo','saehakgi-seen'])localStorage.removeItem(k);location.reload()};
  const go=async f2=>{say('잠깐만요…');try{await f2($('fe').value.trim(),$('fp').value);say('')}catch(e){err(e)}};
  box.firstChild.onsubmit=e=>{e.preventDefault();go((m,p)=>u.signInWithEmailAndPassword(auth,m,p))};
  $('fn').onclick=()=>{if(box.firstChild.reportValidity())go((m,p)=>u.createUserWithEmailAndPassword(auth,m,p))};
