@@ -131,11 +131,11 @@ textarea{font:18px/1.5 "Noto Sans KR",sans-serif;width:100%;padding:8px 14px;bor
 label{font-size:15px;display:block;margin-bottom:4px}
 </style>
 <main id="app"></main>
-<script src="config.js"></script>
-<script src="cloud.js"></script>
-<script src="questions.js"></script>
-<script src="hard.js"></script>
-<script src="think.js"></script>
+<script src="config.js?v=2"></script>
+<script src="cloud.js?v=2"></script>
+<script src="questions.js?v=2"></script>
+<script src="hard.js?v=2"></script>
+<script src="think.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -176,7 +176,7 @@ async function gotP(x){if(!x?.chk||x.t<=PW.t)return;const old=PW.chk;PW=x;keepP(
 const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
 (async()=>{try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=user&&await user.id();if(!db||!id){cloud='off';return}
   col=db.collection('data/users/'+id);
-  col.doc('parent').onSnapshot(s=>{if(s.metadata?.fromCache)return;srvP=1;cloud='ok';if(s.exists)gotP(JSON.parse(JSON.stringify(s.data())));if(S.scr=='gate'||S.scr=='rep'&&!form&&!pinf&&S.nm===undefined&&!S.rs)render()},()=>{});
+  col.doc('parent').onSnapshot(s=>{if(s.metadata?.fromCache)return;srvP=1;cloud='ok';if(s.exists)gotP(JSON.parse(JSON.stringify(s.data())));if(S.scr=='gate'||S.scr=='rep'&&!form&&!pinf&&S.nm===undefined&&!S.rs)render()},()=>{cloud='off';if(S.scr=='gate')render()});
   for(const g of[1,4])col.doc('grade'+g).onSnapshot(s=>{if(s.metadata?.fromCache)return;srv[g]=1;cloud='ok';
     const r=s.exists?JSON.parse(JSON.stringify(s.data())):null,before=canon(D[g]);if(r)D[g]=merge(D[g],r);const now=canon(D[g]);
     if(now!==before){try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}if(['home','map','book','isle'].includes(S.scr)||S.scr=='rep'&&S.nm===undefined&&!S.rs&&!form&&!pinf)render()}
@@ -258,7 +258,7 @@ quiz(){const Q=S.q,x=Q.L[Q.i],p=Q.p,done=p!=null,ok=p===x.a,sh=x.c&&x.c.every(c=
 end(){const E=S.end,u=byId[S.uid];return`<div class="wrap">${top_(E.rv?'다시 풀기':u.s,'map')}<div class="panel learn end"><div class="m pop">${mon(E.rv?mi(S.g==1?'1m1':'4m1'):mi(u.id))}</div>${E.rv?'':stars(E.st)}<h2>${E.n}문제 중 ${E.ok}문제 맞힘</h2><p>${E.rv?(E.ok?`${E.ok}문제를 다시 풀기에서 지웠어요.`:'설명을 읽고 한 번 더 해 봐요.'):E.nw?'새 친구가 생겼어요!':E.st==3?'완벽한 탐험이에요!':E.st==2?'한 번 더 풀면 별 3개에 도전할 수 있어요.':E.st?'별 2개를 모으면 친구가 나타나요.':'절반을 맞히면 별이 나와요. 다시 해 볼까요?'}</p><div class="row">${E.rv?'':`<button class="sub" style="border:2px solid var(--line)" data-a="start">한 번 더</button>`}${wrongs(S.g).length?`<button class="sub" style="border:2px solid var(--line)" data-a="review">틀린 문제 풀기</button>`:''}<button class="go" data-a="map">탐험 길로</button></div></div></div>`},
 book(){const g=S.g;return`<div class="wrap">${top_('친구 책','isle')}<div class="panel"><p>괴물 대결에서 이기거나 단원에서 별 2개를 모으면 친구가 돼요.</p><div class="book">${SUB[g].map(s=>`<h3>${s}</h3>`+U4(g).filter(u=>u.s==s).map(u=>{const b=have(g,mi(u.id));return`<div><div class="${b?'':'hid'}">${mon(mi(u.id))}</div>${u.t}</div>`}).join('')).join('')}</div></div></div>`},
 kid(){const g=S.g;return`<div class="wrap" style="max-width:480px">${top_(esc(D[g].name.v),'home')}<div class="panel q"><div style="width:130px;margin:-6px auto 0">${buddy(g)}</div><h2 style="text-align:center">비밀번호를 눌러요</h2><div class="ans" aria-label="입력한 숫자 ${pinv.length}개">${'●'.repeat(pinv.length)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-a="kk:${k}">${k}</button>`).join('')}<button data-a="kk:del">지움</button><button data-a="kk:0">0</button><button class="go" data-a="kk:ok">확인</button></div><p role="status" style="text-align:center;margin-top:12px;min-height:27px;color:var(--no)">${pinm}</p></div></div>`},
-gate(){return`<div class="wrap" style="max-width:480px">${top_('부모님','home')}<div class="panel q"><h2 style="text-align:center">${PW.chk?'비밀번호를 입력하세요':cloud=='wait'||window.FB&&!srvP?'불러오는 중이에요':'새 부모님 비밀번호를 정해 주세요<br><small style="font-size:17px">숫자 4~8자리</small>'}</h2><div class="ans" aria-label="입력한 숫자 ${pinv.length}개">${'●'.repeat(pinv.length)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-a="gk:${k}">${k}</button>`).join('')}<button data-a="gk:del">지움</button><button data-a="gk:0">0</button><button class="go" data-a="gk:ok">${work?'확인 중':'확인'}</button></div><p role="status" style="text-align:center;margin-top:12px;min-height:27px;color:var(--no)">${pinm}</p></div></div>`},
+gate(){return`<div class="wrap" style="max-width:480px">${top_('부모님','home')}<div class="panel q"><h2 style="text-align:center">${PW.chk?'비밀번호를 입력하세요':cloud=='off'&&window.FB?'저장소에 연결하지 못했어요<br><small style="font-size:17px">새로고침해 주세요</small>':cloud=='wait'||window.FB&&!srvP?'불러오는 중이에요':'새 부모님 비밀번호를 정해 주세요<br><small style="font-size:17px">숫자 4~8자리</small>'}</h2><div class="ans" aria-label="입력한 숫자 ${pinv.length}개">${'●'.repeat(pinv.length)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-a="gk:${k}">${k}</button>`).join('')}<button data-a="gk:del">지움</button><button data-a="gk:0">0</button><button class="go" data-a="gk:ok">${work?'확인 중':'확인'}</button></div><p role="status" style="text-align:center;margin-top:12px;min-height:27px;color:var(--no)">${pinm}</p></div></div>`},
 rep(){const g=S.g,d=D[g],now=Date.now(),days=[...Array(7)].map((_,i)=>{const t=new Date;t.setHours(12,0,0,0);t.setDate(t.getDate()-6+i);return{k:ymd(t),w:'일월화수목금토'[t.getDay()],n:0,s:0}});
  for(const x of d.log){const y=days.find(y=>y.k==ymd(x.t));if(y){y.n+=x.n;y.s+=x.s}}const mx=Math.max(1,...days.map(y=>y.n)),wk=days.reduce((a,y)=>a+y.n,0),mn=Math.round(days.reduce((a,y)=>a+y.s,0)/60);
  const uo=x=>byId[x.u]||(x.u.startsWith('s:')?{s:x.u.slice(2)}:null),acc=f=>d.log.filter(x=>!x.p&&uo(x)&&f(uo(x))).reduce((a,x)=>[a[0]+x.ok,a[1]+x.n],[0,0]),weak=Object.values(byId).filter(u=>u.g==g).map(u=>[u,...acc(y=>y==u)]).filter(x=>x[2]&&x[1]/x[2]<.7).sort((a,b)=>a[1]/a[2]-b[1]/b[2]).slice(0,5),W_=wrongs(g).reverse();
