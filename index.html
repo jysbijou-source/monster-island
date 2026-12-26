@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffcf33">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="hunt.css?v=5">
+<link rel="stylesheet" href="hunt.css?v=6">
 <style>
 :root{color-scheme:light dark;--y:light-dark(#ffcf33,#4a3800);--b:light-dark(#2f55f0,#16225f);--ink:light-dark(#1d1a38,#f7f3e6);--card:light-dark(#fff,#262244);--red:#ff5a3c;--ok:light-dark(#0c8a55,#4fd699);--no:light-dark(#c9341a,#ff9a84);--line:light-dark(#1d1a3826,#ffffff30)}
 :root[data-theme=light]{color-scheme:only light}:root[data-theme=dark]{color-scheme:dark}
@@ -135,13 +135,13 @@ textarea{font:18px/1.5 "Noto Sans KR",sans-serif;width:100%;padding:8px 14px;bor
 label{font-size:15px;display:block;margin-bottom:4px}
 </style>
 <main id="app"></main>
-<script src="config.js?v=5"></script>
-<script src="cloud.js?v=5"></script>
-<script src="questions.js?v=5"></script>
-<script src="hard.js?v=5"></script>
-<script src="think.js?v=5"></script>
-<script src="mons.js?v=5"></script>
-<script src="hunt.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="cloud.js?v=6"></script>
+<script src="questions.js?v=6"></script>
+<script src="hard.js?v=6"></script>
+<script src="think.js?v=6"></script>
+<script src="mons.js?v=6"></script>
+<script src="hunt.js?v=6"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -462,7 +462,7 @@ const vBoss=()=>{const x=G.x,d=G.p!=null,ok=d&&G.p===x.a,w=Math.max(...x.c.map(c
  <div class="panel q bq"><h2>${fx(x.q)}</h2>${vis(x.v)}<div class="opts ${w<=11?'two':''}">${x.c.map((c,i)=>`<button data-a="hit:${i}" ${d?'disabled':''} class="${d?c===x.a?'y':c===G.p?'n':'':''}">${c[0]=='#'&&c.length==10?cells(c.slice(1)):fx(c)}</button>`).join('')}</div>${d&&!ok?`<div class="fb n" role="status"><p>${fx(x.e)}</p><div class="r"><button class="go" id="nx" data-a="bnext">${G.h>0?'다시 공격!':'마치기'}</button></div></div>`:''}</div></div>`};
 
 window.APP={g:()=>S.g,D:()=>D,save,lvl,setL,RS,h,vis,fx,cells,beep,face:phv,pay,read:x=>{if(snd&&S.g==1)readX(x)},back:()=>{HUNT.close();hush();go('isle')},
- record(x,ok,sec){const w=D[S.g].wrong,k=h(x);if(ok){if(w[k]?.x)w[k]={t:Date.now()}}else w[k]={t:Date.now(),x};note(HL,x.u,ok,0,sec);ht0=Date.now();hush()},play(){note(HL,'g:hunt',1,1,(Date.now()-ht0)/1000);ht0=Date.now()}};
+ record(x,ok,sec){const w=D[S.g].wrong,k=h(x);if(ok){if(w[k]?.x)w[k]={t:Date.now()}}else w[k]={t:Date.now(),x};note(HL,x.u,ok,0,sec);ht0=Date.now();hush()},mini(s,ok,sec){note(HL,'s:'+s,ok,0,sec);ht0=Date.now()},say:w=>{if(snd&&has('en'))speak(w,'en')},play(){note(HL,'g:hunt',1,1,(Date.now()-ht0)/1000);ht0=Date.now()}};
 let HL={},ht0=0;
 Object.assign(A,{hunt:()=>{HL={};ht0=Date.now();hush();HUNT.open(APP)},ttl:()=>{D[1].ttl={v:$('#tt').value.trim(),t:Date.now()};save(1);S.tt=undefined;cmsg='제목을 저장했어요.';render()},isle:()=>go('isle'),shop:()=>go('shop'),snd:()=>{snd=!snd;try{localStorage.setItem('saehakgi-snd',snd?'1':'0')}catch{}if(!snd)hush();else beep(660);render()},
  item:k=>{const g=S.g,x=ITEMS.find(i=>i[0]==k),d=D[g];if(!d.own[k]){if(coins(g)<x[3])return;d.own[k]=Date.now();beep(784,988,1175)}const w={...(d.wear||{})};w[x[1]]=w[x[1]]==k?'':k;w.t=Date.now();d.wear=w;save(g);render()},
