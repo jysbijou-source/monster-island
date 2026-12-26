@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>새학기 탐험대</title>
@@ -10,12 +10,14 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="괴물 섬">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffcf33">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="hunt.css?v=5">
 <style>
 :root{color-scheme:light dark;--y:light-dark(#ffcf33,#4a3800);--b:light-dark(#2f55f0,#16225f);--ink:light-dark(#1d1a38,#f7f3e6);--card:light-dark(#fff,#262244);--red:#ff5a3c;--ok:light-dark(#0c8a55,#4fd699);--no:light-dark(#c9341a,#ff9a84);--line:light-dark(#1d1a3826,#ffffff30)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:only light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{font:17px/1.55 "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:var(--bg);--bg:var(--y);--on:var(--ink);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -124,6 +126,7 @@ body[data-g="4"] .tabs button[aria-pressed=true]{background:#fff;color:#1d2f94}
 .lvr{display:flex;align-items:center;gap:8px;padding:5px 0}.lvr span{flex:1}.lvr b{width:56px;text-align:center;font-size:20px}.lvr button{border:2px solid var(--line);width:48px;padding:0;min-height:44px}
 input{font:18px "Noto Sans KR",sans-serif;min-height:48px;width:100%;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit}
 #pc{display:block;width:min(100%,300px);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;margin:10px 0}#pz{padding:0;border:0;max-width:300px;accent-color:var(--red)}.pbtn{font:19px/1.2 Jua,"Noto Sans KR",sans-serif;border:2px solid var(--line);border-radius:16px;padding:12px 18px;cursor:pointer;margin:0}.pbtn input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;border:0}.pbtn:focus-within{outline:4px solid var(--red)}
+.hcard{position:relative;width:100%;height:196px;margin-top:12px;padding:0;border-radius:24px;overflow:hidden;color:#fff;background:radial-gradient(circle at 78% 40%,#ffb03a55,#0000 46%),linear-gradient(120deg,#0b1f2e,#14503f 55%,#1f7a55);text-align:left}.hcard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(112deg,#ffffff0d 0 26px,#0000 26px 70px)}.hm{position:absolute}.hm.a{display:none}.hm.b{width:216px;right:-14px;bottom:-26px}.ht{position:absolute;left:18px;top:16px;z-index:1}.ht b{display:block;font:400 clamp(34px,9vw,52px)/1 "Black Han Sans",Jua,sans-serif;text-shadow:0 4px #0b1222}.ht small{display:block;font:15px "Noto Sans KR",sans-serif;margin:7px 0 12px;text-shadow:0 1px 4px #000}.ht span{display:inline-block;background:linear-gradient(#ffe06a,#ffb400);color:#221a3a;font:21px "Black Han Sans",Jua,sans-serif;padding:9px 20px;border-radius:8px}@media(min-width:700px){.hcard{height:250px}.hm.a{display:block;width:270px;right:200px}.hm.b{width:280px;right:10px}}
 #fam{position:fixed;inset:0;z-index:50;background:#ffcf33;color:#1d1a38;overflow:auto;display:grid;place-items:center;padding:20px}#fam[hidden]{display:none}#fam form{background:#fff;border-radius:26px;padding:24px;width:min(100%,430px);display:grid;gap:8px;color-scheme:light}#fam button:not(.go){font-size:17px;text-decoration:underline}#fm{color:#c9341a;min-height:27px}
 textarea{font:18px/1.5 "Noto Sans KR",sans-serif;width:100%;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit}form label{margin-top:10px}
 .go.sm{min-height:48px;padding:8px 20px;font-size:19px}
@@ -132,21 +135,23 @@ textarea{font:18px/1.5 "Noto Sans KR",sans-serif;width:100%;padding:8px 14px;bor
 label{font-size:15px;display:block;margin-bottom:4px}
 </style>
 <main id="app"></main>
-<script src="config.js?v=4"></script>
-<script src="cloud.js?v=4"></script>
-<script src="questions.js?v=4"></script>
-<script src="hard.js?v=4"></script>
-<script src="think.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="cloud.js?v=5"></script>
+<script src="questions.js?v=5"></script>
+<script src="hard.js?v=5"></script>
+<script src="think.js?v=5"></script>
+<script src="mons.js?v=5"></script>
+<script src="hunt.js?v=5"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const byId=Object.fromEntries([...UNITS,...HARD].map(u=>[u.id,u])),SUB={1:['국어','수학','영어','사회·과학'],4:['국어','수학','영어','사회','과학']},LEN={1:6,4:8};
 
 /* ── 저장: 기기에 먼저, 로그인되어 있으면 계정에도 ── */
-const KEY='saehakgi-v1',blank=g=>({name:{v:g+'학년',t:0},reset:0,units:{},wrong:{},log:[],earn:{},own:{},lv:{},got:{},hi:{},wear:{t:0},pin:{v:'',t:0}});
+const KEY='saehakgi-v1',blank=g=>({name:{v:g+'학년',t:0},reset:0,units:{},wrong:{},log:[],earn:{},own:{},lv:{},got:{},hi:{},wear:{t:0},pin:{v:'',t:0},hunt:null,ttl:{v:'',t:0}});
 let D={1:blank(1),4:blank(4)};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)for(const g of[1,4])D[g]=merge(D[g],s[g]||{})}catch{}
-function merge(a,b){const o=blank(1),z=Math.max(a.reset||0,b.reset||0);o.reset=z;o.pin=(b.pin?.t||0)>(a.pin?.t||0)?b.pin:a.pin||b.pin;o.name=(b.name?.t||0)>(a.name?.t||0)?b.name:a.name||b.name;
+function merge(a,b){const o=blank(1),z=Math.max(a.reset||0,b.reset||0);o.reset=z;for(const s of[a,b]){if(s.hunt?.t>Math.max(z,o.hunt?.t||0))o.hunt=s.hunt;if(s.ttl?.t>o.ttl.t)o.ttl=s.ttl}o.pin=(b.pin?.t||0)>(a.pin?.t||0)?b.pin:a.pin||b.pin;o.name=(b.name?.t||0)>(a.name?.t||0)?b.name:a.name||b.name;
   for(const s of[a,b]){for(const[k,x]of Object.entries(s.units||{}))if(x.t>z){const p=o.units[k];o.units[k]={best:Math.max(p?.best||0,x.best),t:Math.max(p?.t||0,x.t)}}
     for(const[k,x]of Object.entries(s.wrong||{}))if(x.t>z&&!(o.wrong[k]?.t>=x.t))o.wrong[k]=x}
   const m=new Map;for(const x of[...(a.log||[]),...(b.log||[])])if(x.t>z&&!(m.get(x.t)?.n>=x.n))m.set(x.t,x);
@@ -162,18 +167,18 @@ async function push(g){if(!col||!srv[g])return;if(busy[g]){again[g]=1;return}bus
 const PK='saehakgi-parent',LK='saehakgi-lock',te=new TextEncoder,b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 let PW={salt:b64(te.encode('saehakgi-parent!')),chk:'',box:null,t:0},srvP=0;
 try{const x=JSON.parse(localStorage.getItem(PK));if(x?.chk)PW=x}catch{}
-let kidn=0,kidu=0,key=null,memo=[],pinv='',pinm='',form=null,pinf=0,pmsg='',mmsg='',kmsg='',show={},del='',work=0,away=0;
+let cmsg='',kidn=0,kidu=0,key=null,memo=[],pinv='',pinm='',form=null,pinf=0,pmsg='',mmsg='',kmsg='',show={},del='',work=0,away=0;
 async function derive(pin,salt){const k=await crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(salt),iterations:200000},k,512);
   return{chk:b64(b.slice(32)),key:await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt'])}}
 const seal=async(k,m)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(JSON.stringify(m))))}};
 const unseal=async(k,x)=>x?JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(x.iv)},k,un(x.ct)))):[];
-function lock(){key=null;memo=[];pinv=pinm=pmsg=mmsg=kmsg=del='';form=null;pinf=0;show={}}
+function lock(){key=null;memo=[];pinv=pinm=pmsg=mmsg=kmsg=cmsg=del='';form=null;pinf=0;show={}}
 function keepP(){try{localStorage.setItem(PK,JSON.stringify(PW))}catch{}}
 async function saveP(n){if(window.FB){if(!col||!srvP)throw 0;await col.doc('parent').set(n)}PW=n;keepP()}
 const saveMemo=async m=>{await saveP({...PW,box:await seal(key,m),t:Date.now()});memo=m};
 const tries=()=>{try{return JSON.parse(localStorage.getItem(LK))||{n:0,u:0}}catch{return{n:0,u:0}}};
 async function gotP(x){if(!x?.chk||x.t<=PW.t)return;const old=PW.chk;PW=x;keepP();if(!key)return;
-  if(x.chk!==old){lock();if(S.scr=='rep')go('gate')}else try{memo=await unseal(key,x.box);if(S.scr=='rep'&&!form&&!pinf&&S.nm===undefined&&!S.rs)render()}catch{}}
+  if(x.chk!==old){lock();if(S.scr=='rep')go('gate')}else try{memo=await unseal(key,x.box);if(S.scr=='rep'&&!form&&!pinf&&S.nm===undefined&&S.tt===undefined&&!S.rs)render()}catch{}}
 /* ── 아이 사진: 480px로 줄여 가족 저장소에만 저장 ── */
 const PHK='saehakgi-photo';let PH={},ped=null,fmsg='';try{PH=JSON.parse(localStorage.getItem(PHK))||{}}catch{}
 const phv=g=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(PH[g]?.v||'')?PH[g].v:'';
@@ -183,11 +188,11 @@ function pdraw(){const c=document.getElementById('pc');if(!c||!ped)return;const{
 const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
 (async()=>{try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=user&&await user.id();if(!db||!id){cloud='off';return}
   col=db.collection('data/users/'+id);
-  col.doc('parent').onSnapshot(s=>{if(s.metadata?.fromCache)return;srvP=1;cloud='ok';if(s.exists)gotP(JSON.parse(JSON.stringify(s.data())));if(S.scr=='gate'||S.scr=='rep'&&!form&&!pinf&&S.nm===undefined&&!S.rs)render()},()=>{cloud='off';if(S.scr=='gate')render()});
-  for(const g of[1,4])col.doc('photo'+g).onSnapshot(s=>{if(s.metadata?.fromCache||!s.exists)return;const x=s.data();if(!(x.t>(PH[g]?.t||0)))return;PH[g]={v:x.v,t:x.t};keepH();if(S.scr=='home'||S.scr=='rep'&&!form&&!pinf&&S.nm===undefined&&!S.rs)render()},()=>{});
+  col.doc('parent').onSnapshot(s=>{if(s.metadata?.fromCache)return;srvP=1;cloud='ok';if(s.exists)gotP(JSON.parse(JSON.stringify(s.data())));if(S.scr=='gate'||S.scr=='rep'&&!form&&!pinf&&S.nm===undefined&&S.tt===undefined&&!S.rs)render()},()=>{cloud='off';if(S.scr=='gate')render()});
+  for(const g of[1,4])col.doc('photo'+g).onSnapshot(s=>{if(s.metadata?.fromCache||!s.exists)return;const x=s.data();if(!(x.t>(PH[g]?.t||0)))return;PH[g]={v:x.v,t:x.t};keepH();if(S.scr=='home'||S.scr=='rep'&&!form&&!pinf&&S.nm===undefined&&S.tt===undefined&&!S.rs)render()},()=>{});
   for(const g of[1,4])col.doc('grade'+g).onSnapshot(s=>{if(s.metadata?.fromCache)return;srv[g]=1;cloud='ok';
     const r=s.exists?JSON.parse(JSON.stringify(s.data())):null,before=canon(D[g]);if(r)D[g]=merge(D[g],r);const now=canon(D[g]);
-    if(now!==before){try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}if(['home','map','book','isle'].includes(S.scr)||S.scr=='rep'&&S.nm===undefined&&!S.rs&&!form&&!pinf)render()}
+    if(now!==before){try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}if(['home','map','book','isle'].includes(S.scr)||S.scr=='rep'&&S.nm===undefined&&S.tt===undefined&&!S.rs&&!form&&!pinf)render()}
     if(r?now!==canon(merge(blank(g),r)):D[g].log.length||D[g].name.t)push(g)},()=>{cloud='off'})}catch{cloud='off'}})();
 
 /* ── 소리: 기기 목소리가 있으면 그것, 없으면 Claude 목소리 ── */
@@ -248,7 +253,7 @@ const say=(l,a)=>`<button class="ib" data-l="${l}" data-a="${a}" aria-label="읽
 const enb=()=>`<button class="en" data-l="en" data-a="en" ${has('en')?'':'hidden'}>${ic('spk')}영어 듣기</button>`;
 const W={
 home(){const n=Math.ceil((new Date(2027,2,2)-Date.now())/864e5);
- return`<div class="home"><header><div><h1>새학기 탐험대</h1><p>${n>0?`새 학기까지 ${n}일. `:''}누가 놀까요?</p></div><button class="sub" style="border:2px solid var(--line)" data-a="gate">부모님</button></header><div class="two">${[1,4].map(g=>`<button class="pick ${g==4?'f':''}" data-a="enter:${g}"><div><b>${esc(D[g].name.v)}</b><span>${g}학년 · 친구 ${U4(g).filter(u=>have(g,mi(u.id))).length}마리</span></div><div class="m">${buddy(g)}</div></button>`).join('')}</div></div>`},
+ return`<div class="home"><header><div><h1>${esc(D[1].ttl.v||'새학기 탐험대')}</h1><p>${n>0?`새 학기까지 ${n}일. `:''}누가 놀까요?</p></div><button class="sub" style="border:2px solid var(--line)" data-a="gate">부모님</button></header><div class="two">${[1,4].map(g=>`<button class="pick ${g==4?'f':''}" data-a="enter:${g}"><div><b>${esc(D[g].name.v)}</b><span>${g}학년 · 친구 ${U4(g).filter(u=>have(g,mi(u.id))).length}마리</span></div><div class="m">${buddy(g)}</div></button>`).join('')}</div></div>`},
 map(){const g=S.g,sub=S.sub[g],L=U4(g).filter(u=>u.s==sub),nx=L.find(u=>!best(g,u.id)),w=wrongs(g).length,got=U4(g).filter(u=>have(g,mi(u.id))).length;
  return`<div class="wrap">${top_(esc(D[g].name.v)+` 단원 탐험`,'isle',`<span class="j" style="font-size:24px;display:flex;gap:4px;align-items:center"><span style="width:28px">${star(1)}</span>${total(g)}</span>`)}
  <div class="stat"><button class="sub" data-a="book">${mon(g==1?1:20)}<span>친구 책<small>${got} / ${U4(g).length}마리</small></span></button><button class="sub" data-a="review" ${w?'':'disabled style="opacity:.75"'}>${mon(g==1?6:33)}<span>다시 풀기<small>${w?`${w}문제가 기다려요`:'틀린 문제가 없어요'}</small></span></button></div>
@@ -272,6 +277,9 @@ rep(){const g=S.g,d=D[g],now=Date.now(),days=[...Array(7)].map((_,i)=>{const t=n
  const uo=x=>byId[x.u]||(x.u.startsWith('s:')?{s:x.u.slice(2)}:null),acc=f=>d.log.filter(x=>!x.p&&uo(x)&&f(uo(x))).reduce((a,x)=>[a[0]+x.ok,a[1]+x.n],[0,0]),weak=Object.values(byId).filter(u=>u.g==g).map(u=>[u,...acc(y=>y==u)]).filter(x=>x[2]&&x[1]/x[2]<.7).sort((a,b)=>a[1]/a[2]-b[1]/b[2]).slice(0,5),W_=wrongs(g).reverse();
  return`<div class="wrap">${top_('학습 기록','home')}<div class="tabs">${[1,4].map(k=>`<button data-a="rg:${k}" aria-pressed="${k==g}">${esc(D[k].name.v)}</button>`).join('')}</div><div class="rep">
  <a class="lib" href="https://www.splib.or.kr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14c10-4 19-3 26 3v37c-7-6-16-7-26-3z" fill="#fff"/><path d="M58 14c-10-4-19-3-26 3v37c7-6 16-7 26-3z" fill="#ffe08a"/><path d="M13 24c5-1 9 0 13 2M13 33c5-1 9 0 13 2M51 24c-5-1-9 0-13 2M51 33c-5-1-9 0-13 2" stroke="#1d1a38" stroke-width="2.500" fill="none" stroke-linecap="round"/></svg><span>송파구통합도서관<small>www.splib.or.kr 열기</small></span></a>
+ <div class="panel"><h2>아이 관리: ${esc(d.name.v)} (${g}학년)</h2><label for="nm">이름 (별명)</label><div style="display:flex;gap:8px"><input id="nm" maxlength="8" autocomplete="off" value="${esc(S.nm??d.name.v)}"><button class="go" style="min-height:48px;padding:8px 18px;font-size:19px;flex:none" data-a="name">저장</button></div>
+ <h3 style="font-size:20px;margin:18px 0 8px">얼굴 아바타</h3>${pinf==='photo'&&ped?.g==g?`<p style="font-size:15px">사진을 끌고 크기를 키워서 얼굴이 동그라미에 꽉 차게 맞춰요.</p><canvas id="pc" width="480" height="480"></canvas><label for="pz">크기</label><input id="pz" type="range" min="1" max="6" step="0.02" value="${ped.z}"><div class="row" style="justify-content:start;margin-top:10px"><button class="go sm" data-a="phs">아바타 만들기</button><button data-a="phx">취소</button></div>`:`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="width:110px">${buddy(g)}</div><label class="pbtn">${phv(g)?'사진 바꾸기':'얼굴 사진 고르기'}<input id="pf" type="file" accept="image/*"></label>${phv(g)?'<button data-a="phd">괴물로 되돌리기</button>':''}</div>`}<p role="status" style="font-size:15px">${fmsg}</p>
+<h3 style="font-size:20px;margin:18px 0 4px">비밀번호</h3>${[g].map(k=>`<div class="lvr"><span>${esc(D[k].name.v)}</span><b class="j" style="width:auto;letter-spacing:.08em">${esc(D[k].pin.v)||'없음'}</b><button style="width:auto;padding:0 14px" data-a="kpin:${k}">바꾸기</button></div>${pinf==='k'+k?`<form data-f="kp" style="margin-bottom:12px"><label for="p3">${esc(D[k].name.v)} 새 비밀번호 (숫자 4~8자리)</label><input id="p3" type="text" inputmode="numeric" maxlength="8" autocomplete="off"><div class="row" style="justify-content:start;margin-top:10px"><button class="go sm">바꾸기</button><button type="button" data-a="pin0">취소</button></div></form>`:''}`).join('')}<p role="status" id="km" style="font-size:15px">${kmsg}</p></div>
  ${memoV()}
  <div class="panel"><h2>최근 7일</h2><div class="kpi"><div><b>${wk}</b><span>해낸 문제·미션</span></div><div><b>${mn}분</b><span>머리 쓴 시간</span></div><div><b>${days.filter(y=>y.n).length}일</b><span>참여한 날</span></div></div><div class="week" style="margin-top:16px">${days.map(y=>`<div>${y.n||''}<i style="height:${y.n?Math.max(6,y.n/mx*90):2}px"></i>${y.w}</div>`).join('')}</div></div>
  <div class="panel"><h2>과목별 정답률</h2>${RS[g].map(s=>{const[o,n]=acc(u=>u.s==s);return`<div class="hb"><span>${s}</span><div><i style="width:${n?o/n*100:0}%"></i></div><span>${n?`${Math.round(o/n*100)}% (${n}문제)`:'아직 없음'}</span></div>`}).join('')}</div>
@@ -279,10 +287,8 @@ rep(){const g=S.g,d=D[g],now=Date.now(),days=[...Array(7)].map((_,i)=>{const t=n
  <div class="panel"><h2>도움이 필요한 단원</h2>${weak.length?weak.map(([u,o,n])=>`<div class="li">${u.s} · ${u.t}<small>${n}문제 중 ${o}문제 맞힘 (${Math.round(o/n*100)}%)</small></div>`).join(''):'<p>정답률이 70%보다 낮은 단원이 여기에 나와요. 지금은 없어요.</p>'}</div>
  <div class="panel"><h2>남아 있는 틀린 문제 ${W_.length}개</h2>${W_.slice(0,15).map(([,{x}])=>`<div class="li">${esc(x.q)}<small>${byId[x.u].s} · ${byId[x.u].t} / 정답: ${x.a[0]=='#'?'도형 문제':esc(x.a)}</small></div>`).join('')||'<p>틀린 문제를 모두 다시 풀었어요.</p>'}</div>
  <div class="panel"><h2>다른 기기에서 열기</h2><p>태블릿이나 폰의 카메라로 비추고, 나오는 링크를 눌러요. 처음 한 번은 부모님이 가족 로그인을 해 주세요.</p><img src="qr.png" alt="앱 주소 QR 코드" style="width:min(100%,260px);border-radius:16px;margin:12px 0 4px;display:block"><p style="font-size:15px">jysbijou-source.github.io/monster-island</p></div>
- <div class="panel"><h2>아이 비밀번호</h2>${[1,4].map(k=>`<div class="lvr"><span>${esc(D[k].name.v)}</span><b class="j" style="width:auto;letter-spacing:.08em">${esc(D[k].pin.v)||'없음'}</b><button style="width:auto;padding:0 14px" data-a="kpin:${k}">바꾸기</button></div>${pinf==='k'+k?`<form data-f="kp" style="margin-bottom:12px"><label for="p3">${esc(D[k].name.v)} 새 비밀번호 (숫자 4~8자리)</label><input id="p3" type="text" inputmode="numeric" maxlength="8" autocomplete="off"><div class="row" style="justify-content:start;margin-top:10px"><button class="go sm">바꾸기</button><button type="button" data-a="pin0">취소</button></div></form>`:''}`).join('')}<p role="status" id="km" style="font-size:15px">${kmsg}</p></div>
- <div class="panel"><h2>설정</h2><label for="nm">아이 이름 (별명)</label><div style="display:flex;gap:8px"><input id="nm" maxlength="8" autocomplete="off" value="${esc(S.nm??d.name.v)}"><button class="go" style="min-height:48px;padding:8px 18px;font-size:19px;flex:none" data-a="name">저장</button></div>
- <h3 style="font-size:20px;margin:18px 0 8px">얼굴 아바타</h3>${pinf==='photo'&&ped?.g==g?`<p style="font-size:15px">사진을 끌고 크기를 키워서 얼굴이 동그라미에 꽉 차게 맞춰요.</p><canvas id="pc" width="480" height="480"></canvas><label for="pz">크기</label><input id="pz" type="range" min="1" max="6" step="0.02" value="${ped.z}"><div class="row" style="justify-content:start;margin-top:10px"><button class="go sm" data-a="phs">아바타 만들기</button><button data-a="phx">취소</button></div>`:`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="width:110px">${buddy(g)}</div><label class="pbtn">${phv(g)?'사진 바꾸기':'얼굴 사진 고르기'}<input id="pf" type="file" accept="image/*"></label>${phv(g)?'<button data-a="phd">괴물로 되돌리기</button>':''}</div>`}<p role="status" style="font-size:15px">${fmsg}</p>
- <p style="font-size:15px;margin:14px 0">${cloud=='ok'?'기록이 계정에 저장돼요. 같은 계정이면 태블릿과 스마트폰에서 이어서 할 수 있어요.':cloud=='wait'?'계정 저장을 확인하고 있어요.':'지금은 이 기기에만 저장돼요. 로그인과 인터넷 연결을 확인해 주세요.'}</p>
+ <div class="panel"><h2>설정</h2><label for="tt">첫 화면 게임 제목</label><div style="display:flex;gap:8px"><input id="tt" maxlength="14" autocomplete="off" placeholder="새학기 탐험대" value="${esc(S.tt??D[1].ttl.v)}"><button class="go sm" style="flex:none" data-a="ttl">저장</button></div><p role="status" style="font-size:15px">${cmsg}</p>
+ <p style="font-size:15px;margin:14px 0">${cloud=='ok'?'기록이 계정에 저장돼요. 같은 계정이면 태블릿과 스마트폰에서 이어서 할 수 있어요.':cloud=='wait'?'계정 저장을 확인하고 있어요.':'지금은 이 기기에만 저장돼요. 로그인과 인터넷 연결을 확인해 주세요.'}${window.famMail?`<br>로그인한 가족 계정: <b>${esc(famMail)}</b>`:''}</p>
  ${pinf===1?`<form data-f="pin" style="margin-bottom:16px"><label for="p1">새 비밀번호 (숫자 4~8자리)</label><input id="p1" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><label for="p2" style="margin-top:10px">한 번 더 입력</label><input id="p2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div class="row" style="justify-content:start;margin-top:10px"><button class="go sm">바꾸기</button><button type="button" data-a="pin0">취소</button></div></form>`:`<button style="border:2px solid var(--line);margin:0 8px 8px 0" data-a="pin1">부모님 비밀번호 바꾸기</button>`}<p role="status" style="font-size:15px">${pmsg}</p>
  ${S.rs?`<p><b>${esc(d.name.v)}의 별, 친구, 동전, 기록이 모두 지워져요.</b></p><div class="row" style="justify-content:start;margin-top:10px"><button class="go" data-a="reset">모두 지우기</button><button data-a="rs0">취소</button></div>`:`<button style="border:2px solid var(--line)" data-a="rs1">기록 처음부터 시작</button>`}${window.famOut?`<button style="border:2px solid var(--line);margin:8px 0 0 8px" data-a="out">이 기기에서 가족 로그아웃</button>`:''}</div></div></div>`}
 };
@@ -292,7 +298,7 @@ const fx=s=>esc(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><i>$1</i><i>$2</i><
 const P2=(a,i)=>a[i%a.length];
 let shown='';
 function render(){document.body.dataset.g=S.g;app.innerHTML=W[S.scr]();if(pinf==='photo')pdraw();const k=S.scr+S.uid+(S.q?.i??'')+(G?.k||'')+(G?.end?1:0)+(S.scr=='rep'?S.g:'');if(k!=shown){shown=k;scrollTo(0,0)}}
-const go=s=>{hush();if(s!='rep')lock();if(s!='game')stopG();S.scr=s;S.ask=0;S.rs=0;S.nm=undefined;render()};
+const go=s=>{hush();if(s!='rep')lock();if(s!='game')stopG();S.scr=s;S.ask=0;S.rs=0;S.nm=S.tt=undefined;render()};
 const h=x=>{let n=5381;for(const c of x.u+x.q+JSON.stringify(x.v||'')+x.a)n=(n*33^c.charCodeAt(0))>>>0;return'q'+n.toString(36)};
 function quiz(L,rv){S.q={L,i:0,ok:0,p:null,val:'',rv,lt:{},t:Date.now()};go('quiz');rd()}
 function answer(v){const Q=S.q,x=Q.L[Q.i];if(Q.p!=null)return;Q.p=v;const ok=v===x.a,w=D[S.g].wrong,k=h(x);
@@ -306,7 +312,7 @@ const A={home:()=>go('home'),map:()=>go('map'),book:()=>go('book'),enter:g=>{S.g
  ask:()=>{S.ask=1;render();scrollTo(0,0)},stay:()=>{S.ask=0;render()},quit:()=>go('map'),
  readq:()=>readX(S.q.L[S.q.i]),readl:()=>{const u=byId[S.uid];speak(u.t+'. '+u.l.join(' '),'ko')},en:()=>speak(S.q.L[S.q.i].en,'en'),
  out:()=>famOut(),gate:()=>go('gate'),gk:async k=>{if(work)return;const L=tries();if(L.u>Date.now()){pinv='';pinm=`${Math.ceil((L.u-Date.now())/1000)}초 뒤에 다시 해 주세요.`;return render()}pinm='';
-  if(k=='del')pinv=pinv.slice(0,-1);else if(k!='ok'){if(pinv.length<8)pinv+=k}else if(pinv&&!PW.chk){if(window.FB&&!srvP)return;if(!/^\d{4,8}$/.test(pinv)){pinm='숫자 4~8자리로 정해 주세요.';return render()}const v=pinv;work=1;render();try{const salt=b64(crypto.getRandomValues(new Uint8Array(16))),d=await derive(v,salt);await saveP({salt,chk:d.chk,box:await seal(d.key,[]),t:Date.now()});work=0;S.scr='rep';lock();key=d.key;pmsg='부모님 비밀번호를 정했어요. 아래에서 아이 이름과 비밀번호도 정해 주세요.';return render()}catch{work=0;pinv='';pinm='저장하지 못했어요. 인터넷 연결을 확인해 주세요.'}}else if(pinv){const v=pinv;work=1;render();let d,m;try{d=await derive(v,PW.salt);if(d.chk===PW.chk)m=await unseal(d.key,PW.box)}catch{d=null}work=0;if(S.scr!='gate')return;
+  if(k=='del')pinv=pinv.slice(0,-1);else if(k!='ok'){if(pinv.length<8)pinv+=k}else if(pinv&&!PW.chk){if(window.FB&&!srvP)return;if(!/^\d{4,8}$/.test(pinv)){pinm='숫자 4~8자리로 정해 주세요.';return render()}const v=pinv;work=1;render();try{const salt=b64(crypto.getRandomValues(new Uint8Array(16))),d=await derive(v,salt);await saveP({salt,chk:d.chk,box:await seal(d.key,[]),t:Date.now()});work=0;S.scr='rep';lock();key=d.key;pmsg='부모님 비밀번호를 정했어요. 위쪽 아이 관리에서 아이 이름과 비밀번호도 정해 주세요.';return render()}catch{work=0;pinv='';pinm='저장하지 못했어요. 인터넷 연결을 확인해 주세요.'}}else if(pinv){const v=pinv;work=1;render();let d,m;try{d=await derive(v,PW.salt);if(d.chk===PW.chk)m=await unseal(d.key,PW.box)}catch{d=null}work=0;if(S.scr!='gate')return;
    if(m){try{localStorage.removeItem(LK)}catch{}S.scr='rep';lock();key=d.key;memo=m;return render()}
    pinv='';if(d){L.n++;pinm='비밀번호가 맞지 않아요.';if(L.n>=5){L.n=0;L.u=Date.now()+30000;pinm='5번 틀렸어요. 30초 뒤에 다시 해 주세요.'}try{localStorage.setItem(LK,JSON.stringify(L))}catch{}}else pinm='여기서는 비밀번호를 확인할 수 없어요. 새로고침해 주세요.'}render()},
  mn:()=>{mmsg=srvP||!window.FB?'':'계정 저장소에 아직 연결되지 않았어요. 연결되면 저장할 수 있어요.';form={n:'',w:'',i:'',p:'',m:''};render();$('#m0').focus()},me:id=>{mmsg='';form={...memo.find(x=>x.id==id)};render()},mx:()=>{form=null;mmsg='';render()},mq:id=>{del=id;render()},mk:()=>{del='';render()},
@@ -315,9 +321,9 @@ const A={home:()=>go('home'),map:()=>go('map'),book:()=>go('book'),enter:g=>{S.g
  phx:()=>{pinf=0;ped=null;fmsg='';render()},phs:async()=>{if(!ped||work)return;const g=ped.g,v=document.getElementById('pc').toDataURL('image/jpeg',.82);work=1;try{await saveH(g,v);pinf=0;ped=null;fmsg='아바타를 만들었어요.'}catch{fmsg='저장하지 못했어요. 인터넷 연결을 확인해 주세요.'}work=0;if(S.scr=='rep')render()},phd:async()=>{try{await saveH(S.g,'');fmsg='괴물로 되돌렸어요.'}catch{fmsg='바꾸지 못했어요. 인터넷 연결을 확인해 주세요.'}if(S.scr=='rep')render()},
  kpin:k=>{pinf='k'+k;kmsg='';render();$('#p3').focus()},
  pin1:()=>{pinf=1;pmsg='';render();$('#p1').focus()},pin0:()=>{pinf=0;pmsg='';render()},
- rg:g=>{S.g=+g;if(pinf==='photo')pinf=0;ped=null;fmsg='';go('rep')},name:()=>{const v=$('#nm').value.trim();if(v){D[S.g].name={v,t:Date.now()};S.nm=undefined;save(S.g);render()}},rs1:()=>{S.rs=1;render()},rs0:()=>{S.rs=0;render()},reset:()=>{const g=S.g,n=D[g].name;D[g]={...blank(g),name:n,pin:D[g].pin,reset:Date.now()};save(g);S.rs=0;render()}};
+ rg:g=>{S.g=+g;if(pinf==='photo')pinf=0;ped=null;fmsg='';go('rep')},name:()=>{const v=$('#nm').value.trim();if(v){D[S.g].name={v,t:Date.now()};S.nm=undefined;save(S.g);render()}},rs1:()=>{S.rs=1;render()},rs0:()=>{S.rs=0;render()},reset:()=>{const g=S.g,n=D[g].name;D[g]={...blank(g),name:n,pin:D[g].pin,ttl:D[g].ttl,reset:Date.now()};save(g);S.rs=0;render()}};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[k,...v]=b.dataset.a.split(':');A[k](v.join(':'))});
-app.addEventListener('input',e=>{if(e.target.id=='nm')S.nm=e.target.value;const k={m0:'n',m1:'w',m2:'i',m3:'p',m4:'m'}[e.target.id];if(form&&k)form[k]=e.target.value});
+app.addEventListener('input',e=>{if(e.target.id=='nm')S.nm=e.target.value;if(e.target.id=='tt')S.tt=e.target.value;const k={m0:'n',m1:'w',m2:'i',m3:'p',m4:'m'}[e.target.id];if(form&&k)form[k]=e.target.value});
 app.addEventListener('change',e=>{if(e.target.id!='pf')return;const f=e.target.files[0];if(!f)return;const g=S.g,u=URL.createObjectURL(f),im=new Image;im.onload=()=>{if(S.scr!='rep'||S.g!=g)return;const k=480/Math.min(im.naturalWidth,im.naturalHeight);ped={g,im,z:1,x:(480-im.naturalWidth*k)/2,y:(480-im.naturalHeight*k)/3};pinf='photo';fmsg='';render()};im.onerror=()=>{fmsg='이 사진은 열 수 없어요. 다른 사진을 골라 주세요.';render()};im.src=u});
 app.addEventListener('input',e=>{if(e.target.id!='pz'||!ped)return;const z=+e.target.value,k=z/ped.z;ped.x=240-(240-ped.x)*k;ped.y=240-(240-ped.y)*k;ped.z=z;pdraw()});
 let pd=null;app.addEventListener('pointerdown',e=>{if(e.target.id=='pc'&&ped){e.preventDefault();pd=[e.clientX,e.clientY,480/e.target.clientWidth]}});
@@ -354,6 +360,7 @@ const GN={boss:['괴물 대결','이기면 새 친구가 생겨요','#1d1a38'],n
 const pill=g=>`<span class="pill">${coin}${coins(g)}</span>`;
 W.isle=()=>{const g=S.g,n=U4(g).filter(u=>have(g,mi(u.id))).length,w=wrongs(g).length;return`<div class="wrap">${top_(esc(D[g].name.v)+'의 괴물 섬','home',pill(g))}
 <button class="scene" data-a="shop"><div class="bud">${buddy(g)}</div><span>꾸미기</span></button>
+<button class="hcard" data-a="hunt"><div class="hm a">${MONS.monSvg('drake2')}</div><div class="hm b">${MONS.monSvg('wolf2')}</div><div class="ht"><b>괴물 사냥꾼</b><small>${D[g].hunt?.team?`도감 ${Object.keys(D[g].hunt.dex||{}).length}/8 · 최고 Lv.${Math.max(...D[g].hunt.team.map(m=>+m.lv||1))}`:'잡고, 키우고, 진화시켜라'}</small><span>모험 시작</span></div></button>
 <div class="games">${Object.entries(GN).map(([k,[t,s,c]])=>`<button class="gm ${k}" style="background:${c}" data-a="play:${k}"><div><b>${t}</b><small>${s}</small></div><div class="pc">${typeof PIC[k]=='function'?PIC[k](g):PIC[k]}</div></button>`).join('')}</div>
 <div class="more"><button data-a="book">친구 책 ${n}/${U4(g).length}</button><button data-a="map">단원 탐험</button>${w?`<button data-a="review">아쉬운 문제 ${w}</button>`:''}<button data-a="snd" aria-pressed="${!!snd}">소리 ${snd?'켬':'끔'}</button></div></div>`};
 W.shop=()=>{const g=S.g,w=D[g].wear||{},c=coins(g),fr=U4(g).map(u=>mi(u.id)).filter(i=>have(g,i));return`<div class="wrap">${top_('꾸미기','isle',pill(g))}<div class="scene" style="cursor:default"><div class="bud">${buddy(g)}</div></div><div class="panel" style="margin-top:12px"><div class="shop">${ITEMS.map(([k,s,n,p,v])=>{const o=D[g].own[k],on=w[s]==k;return`<button data-a="item:${k}" ${!o&&c<p?'disabled':''} class="${on?'on':''}"><svg viewBox="${{h:"22 -10 76 54",f:"22 34 76 46",n:"18 80 84 44"}[s]}">${v}</svg>${n}<small>${on?'벗기':o?'입기':`${coin}${p}`}</small></button>`}).join('')}</div><h2 style="font-size:22px;margin:18px 0 8px">${phv(g)?'입을 괴물 옷':'함께 다닐 친구'}</h2><div class="shop fr">${[g==1?13:28,...fr.filter(i=>i!=(g==1?13:28))].map(i=>`<button data-a="bud:${i}" class="${(w.m??(g==1?13:28))==i?'on':''}" aria-label="친구 고르기">${mon(i)}</button>`).join('')}</div>${fr.length?'':'<p style="font-size:15px">괴물 대결에서 이기면 친구가 늘어나요.</p>'}</div></div>`};
@@ -454,7 +461,10 @@ const vBoss=()=>{const x=G.x,d=G.p!=null,ok=d&&G.p===x.a,w=Math.max(...x.c.map(c
  <div class="arena" style="background:${REALM[G.s][1]}"><div class="me ${G.ev=='hit'?'atk':G.ev=='ouch'?'hurt':''}">${buddy(S.g)}</div>${G.ev=='hit'?`<b class="dmg">${G.dm>1?'필살기!':'명중!'}</b>`:''}<div class="bo ${G.ev=='hit'?'hurt':G.ev=='ouch'?'atk2':''}"><div class="hp"><i style="width:${G.hp/G.mh*100}%"></i></div>${mon(G.b)}</div></div>
  <div class="panel q bq"><h2>${fx(x.q)}</h2>${vis(x.v)}<div class="opts ${w<=11?'two':''}">${x.c.map((c,i)=>`<button data-a="hit:${i}" ${d?'disabled':''} class="${d?c===x.a?'y':c===G.p?'n':'':''}">${c[0]=='#'&&c.length==10?cells(c.slice(1)):fx(c)}</button>`).join('')}</div>${d&&!ok?`<div class="fb n" role="status"><p>${fx(x.e)}</p><div class="r"><button class="go" id="nx" data-a="bnext">${G.h>0?'다시 공격!':'마치기'}</button></div></div>`:''}</div></div>`};
 
-Object.assign(A,{isle:()=>go('isle'),shop:()=>go('shop'),snd:()=>{snd=!snd;try{localStorage.setItem('saehakgi-snd',snd?'1':'0')}catch{}if(!snd)hush();else beep(660);render()},
+window.APP={g:()=>S.g,D:()=>D,save,lvl,setL,RS,h,vis,fx,cells,beep,face:phv,pay,read:x=>{if(snd&&S.g==1)readX(x)},back:()=>{HUNT.close();hush();go('isle')},
+ record(x,ok,sec){const w=D[S.g].wrong,k=h(x);if(ok){if(w[k]?.x)w[k]={t:Date.now()}}else w[k]={t:Date.now(),x};note(HL,x.u,ok,0,sec);ht0=Date.now();hush()},play(){note(HL,'g:hunt',1,1,(Date.now()-ht0)/1000);ht0=Date.now()}};
+let HL={},ht0=0;
+Object.assign(A,{hunt:()=>{HL={};ht0=Date.now();hush();HUNT.open(APP)},ttl:()=>{D[1].ttl={v:$('#tt').value.trim(),t:Date.now()};save(1);S.tt=undefined;cmsg='제목을 저장했어요.';render()},isle:()=>go('isle'),shop:()=>go('shop'),snd:()=>{snd=!snd;try{localStorage.setItem('saehakgi-snd',snd?'1':'0')}catch{}if(!snd)hush();else beep(660);render()},
  item:k=>{const g=S.g,x=ITEMS.find(i=>i[0]==k),d=D[g];if(!d.own[k]){if(coins(g)<x[3])return;d.own[k]=Date.now();beep(784,988,1175)}const w={...(d.wear||{})};w[x[1]]=w[x[1]]==k?'':k;w.t=Date.now();d.wear=w;save(g);render()},
  bud:i=>{const d=D[S.g];d.wear={...(d.wear||{}),m:+i,t:Date.now()};save(S.g);render()},
  play:k=>k=='boss'?go('realm'):PLAY[k](),fight:s=>gBoss(s),
