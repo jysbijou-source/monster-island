@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#ffcf33">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="hunt.css?v=12">
+<link rel="stylesheet" href="hunt.css?v=13">
 <style>
 :root{color-scheme:light dark;--y:#ffcf33;--b:#2f55f0;--ink:#1d1a38;--card:#fff;--red:#ff5a3c;--ok:#0c8a55;--no:#c9341a;--line:#1d1a3826}
 *{box-sizing:border-box;min-width:0}
@@ -45,7 +45,7 @@ p{margin:0}svg{display:block;max-width:100%}
 .logo{position:relative;text-align:center;font:400 clamp(24px,var(--ls),104px)/1.05 "Black Han Sans",Jua,sans-serif;margin:clamp(10px,3.500vh,54px) 0 0;transform:rotate(-3deg);isolation:isolate}.logo span{position:relative;display:inline-block;margin:0 .1em;background:linear-gradient(#fffbe0 18%,#ffe14a 48%,#ff9a1f 82%);-webkit-background-clip:text;background-clip:text;color:transparent}.logo span::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#130f26;-webkit-text-stroke:.24em #130f26;text-shadow:0 .09em #130f26}.logo span::after{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#c8341a;-webkit-text-stroke:.1em #c8341a}
 .stage{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;max-width:860px;width:100%;margin:auto auto 0}
 .hero_{position:relative;padding:0;border-radius:18px;display:grid;justify-items:center;--k:#ff6a2b;color:#fff}.hero_.f{--k:#2f7cff}.hero_.pa{--k:#1fae6a}
-.fig{position:relative;width:100%;max-width:330px;aspect-ratio:1/1.120}.fig .pm{position:absolute;width:98%;top:0;right:-3%;animation:bob 3.200s ease-in-out infinite}.fig .av{position:absolute;width:60%;bottom:3%;left:-1%;animation:bob 2.400s ease-in-out -.8s infinite}.hero_:not(.f) .pm{right:auto;left:-3%;transform-origin:center}.hero_:not(.f) .pm svg{transform:scaleX(-1)}.hero_:not(.f) .av{left:auto;right:-1%}.fig svg{overflow:visible}
+.fig{position:relative;width:100%;max-width:330px;aspect-ratio:1/1.120}.fig .pm{position:absolute;width:98%;top:0;right:-3%;animation:bob 3.200s ease-in-out infinite}.fig .av{position:absolute;width:60%;bottom:3%;left:-1%;animation:bob 2.400s ease-in-out -.8s infinite}.hero_:not(.f) .pm{right:auto;left:-3%;transform-origin:center}.hero_:not(.f) .pm .mi{transform:scaleX(-1)}.hero_:not(.f) .av{left:auto;right:-1%}.mi{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}.pm .mi{filter:drop-shadow(0 10px 8px #0007)}.fig svg{overflow:visible}
 .fig::before{content:"";position:absolute;left:2%;right:2%;bottom:-3%;height:19%;border-radius:50%;background:radial-gradient(#ffffff70,#ffffff00 62%),var(--k);border:4px solid #130f26;box-shadow:0 9px #130f26,0 9px 0 4px #130f26}
 .plate{position:relative;margin-top:22px;width:100%;max-width:330px;background:linear-gradient(#2a2450,#17122f);border:4px solid #130f26;border-radius:12px;padding:8px 8px 10px;box-shadow:inset 0 0 0 3px var(--k),0 6px #130f2677}.plate b{display:block;font:400 clamp(26px,7.500vw,44px)/1.1 "Black Han Sans",Jua,sans-serif}.plate p{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;font:700 14px/1.5 "Noto Sans KR",sans-serif;margin-top:3px}.plate .coin{width:17px;vertical-align:-3px;margin-right:3px}
 .play_{display:block;margin:10px auto 0;background:linear-gradient(#ffe86a,#ffb400);color:#221a3a;border:4px solid #130f26;border-radius:12px;font:clamp(21px,5.400vw,30px)/1 "Black Han Sans",Jua,sans-serif;padding:11px 8px;width:100%;max-width:330px;box-shadow:inset 0 -6px #e08a00}
@@ -145,15 +145,15 @@ label{font-size:15px;display:block;margin-bottom:4px}
 </style>
 <div id="dbar"><b>시연 중</b><span>기록에 남지 않아요</span><button>끝내기</button></div>
 <main id="app"></main>
-<script src="scene.js?v=12"></script>
-<script src="config.js?v=12"></script>
-<script src="cloud.js?v=12"></script>
-<script src="questions.js?v=12"></script>
-<script src="hard.js?v=12"></script>
-<script src="think.js?v=12"></script>
-<script src="answer.js?v=12"></script>
-<script src="mons.js?v=12"></script>
-<script src="hunt.js?v=12"></script>
+<script src="scene.js?v=13"></script>
+<script src="config.js?v=13"></script>
+<script src="cloud.js?v=13"></script>
+<script src="questions.js?v=13"></script>
+<script src="hard.js?v=13"></script>
+<script src="think.js?v=13"></script>
+<script src="answer.js?v=13"></script>
+<script src="mons.js?v=13"></script>
+<script src="hunt.js?v=13"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -232,7 +232,7 @@ const BOD=['M60 24c26 0 40 20 40 46s-14 38-40 38-40-12-40-38 14-46 40-46z','M34 
 const EAR=[c=>`<path d="M30 42 26 10l24 18zM90 42l4-32-24 18z" fill="${c}"/>`,c=>`<ellipse cx="42" cy="20" rx="9" ry="20" fill="${c}"/><ellipse cx="78" cy="20" rx="9" ry="20" fill="${c}"/>`,c=>`<path d="M60 30V12" stroke="${c}" stroke-width="5"/><circle cx="60" cy="9" r="8" fill="#ffcf33"/>`,()=>`<path d="M60 30C56 10 34 6 30 10c2 14 16 20 30 20C64 14 82 8 90 12c-2 14-16 20-30 18z" fill="#3f9d3a"/>`,()=>`<path d="M38 34 32 10l18 16zM82 34l6-24-18 16z" fill="#fff3d0"/>`,c=>`<circle cx="32" cy="32" r="13" fill="${c}"/><circle cx="88" cy="32" r="13" fill="${c}"/>`];
 const EYE=[`<g fill="#fff"><circle cx="46" cy="58" r="11"/><circle cx="74" cy="58" r="11"/></g><g fill="#1d1a38"><circle cx="48" cy="59" r="5.500"/><circle cx="72" cy="59" r="5.500"/></g>`,`<circle cx="60" cy="56" r="17" fill="#fff"/><circle cx="60" cy="58" r="8.500" fill="#1d1a38"/><circle cx="63" cy="55" r="3" fill="#fff"/>`,`<g fill="#1d1a38"><circle cx="45" cy="60" r="6"/><circle cx="75" cy="60" r="6"/></g><g fill="#fff"><circle cx="47" cy="58" r="2"/><circle cx="77" cy="58" r="2"/></g>`,`<g fill="#fff"><circle cx="40" cy="60" r="8"/><circle cx="60" cy="52" r="10"/><circle cx="80" cy="60" r="8"/></g><g fill="#1d1a38"><circle cx="41" cy="61" r="4"/><circle cx="60" cy="53" r="5"/><circle cx="79" cy="61" r="4"/></g>`];
 const MOU=['<path d="M48 78q12 12 24 0" fill="none" stroke="#1d1a38" stroke-width="4" stroke-linecap="round"/>','<path d="M46 76h28q-2 18-14 18T46 76z" fill="#1d1a38"/><path d="M53 88q7-6 14 0-3 6-7 6t-7-6z" fill="#ff7a6b"/>','<path d="M46 77h28q-3 12-14 12T46 77z" fill="#1d1a38"/><path d="M52 77h6v6h-6zM63 77h6v6h-6z" fill="#fff"/>'];
-function mon(n,x=''){const[c,d]=COL[n%8],b=BOD[n%5];return`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="111" rx="36" ry="6" fill="#0003"/><g fill="${d}"><rect x="36" y="98" width="17" height="14" rx="7"/><rect x="67" y="98" width="17" height="14" rx="7"/></g>${EAR[(n*5+Math.floor(n/6))%6](d)}<path d="${b}" fill="${c}"/><clipPath id="c${n}"><path d="${b}"/></clipPath><g clip-path="url(#c${n})"><ellipse cx="98" cy="84" rx="22" ry="52" fill="${d}" opacity=".55"/><ellipse cx="58" cy="104" rx="24" ry="20" fill="#fff" opacity=".35"/></g>${EYE[(n+Math.floor(n/4))%4]}${MOU[(n+Math.floor(n/3))%3]}<g fill="#fff" opacity=".45"><circle cx="34" cy="74" r="5"/><circle cx="86" cy="74" r="5"/></g>${x}</svg>`}
+function mon(n,x=''){const[c,d]=COL[n%8],b=BOD[n%5];return`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="111" rx="36" ry="6" fill="#0003"/><g fill="${d}"><rect x="36" y="98" width="17" height="14" rx="7"/><rect x="67" y="98" width="17" height="14" rx="7"/></g>${EAR[(n*5+Math.floor(n/6))%6](d)}<path d="${b}" fill="${c}"/><clipPath id="c${n}"><path d="${b}"/></clipPath><g clip-path="url(#c${n})"><ellipse cx="98" cy="84" rx="22" ry="52" fill="${d}" opacity=".55"/><ellipse cx="58" cy="104" rx="24" ry="20" fill="#fff" opacity=".35"/></g>${EYE[(n+Math.floor(n/4))%4]}<radialGradient id="lt" cx=".34" cy=".24" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".22" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#14082e" stop-opacity=".55"/></radialGradient><path d="${b}" fill="url(#lt)"/>${MOU[(n+Math.floor(n/3))%3]}<g fill="#fff" opacity=".45"><circle cx="34" cy="74" r="5"/><circle cx="86" cy="74" r="5"/></g>${x}</svg>`}
 const mi=id=>UNITS.findIndex(u=>u.id==id);
 const svg=(w,h,x,l)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" font-size="15" font-family="Jua,sans-serif">${x}</svg>`;
 const dot=(x,y,c,r=15)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`,H3=['#f0452a','#2f7cf6','#1f9d57'];

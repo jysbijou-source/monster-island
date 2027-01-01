@@ -272,7 +272,8 @@ const SP={
 // 희귀 색: 색상 고리를 돌려 새 색을 만듦 (검은 테두리와 흰색은 그대로)
 const RH={wolf:215,drake:130,deer:95,hawk:150,turtle:120,haetae:165,samjok:140,titan:100,tiger:150,manta:150,bear:250,lynx:95,rex:170,crab:120,bulga:160,cheonma:100,emp:90,jelly:130,shark:140,horse:200,angler:190,hermit:180,narwhal:110,fox:190,dokk:140,mantis:230,statue:150,owl:150,wyvern:150,hyeonmu:170,cheong:140,jujak:200,girin:130,abyss:120,sky:100},cache={};
 const turn=(h,d)=>{let[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,c=M-m;if(c<.09&&l>.85)return h;let H=c?M==r?((g-b)/c+6)%6:M==g?(b-r)/c+2:(r-g)/c+4:0,S=c?c/(1-Math.abs(2*l-1)):0;if(S<.25)S=.5;H=(H*60+d)%360;const f=n=>{const k=(n+H/30)%12,a=S*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)};
-const monSvg=(k,r)=>cache[k+(r||'')]??=(()=>{const[f,e]=SP[k].a;let v=ART[f](e);if(r)v=v.replace(/#[0-9a-f]{6}/g,h=>h==K?h:turn(h,RH[f]));return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -14 216 214">${v}</svg>`})();
+const monRaw=(k,r)=>cache[k+(r||'')]??=(()=>{const[f,e]=SP[k].a;let v=ART[f](e);if(r)v=v.replace(/#[0-9a-f]{6}/g,h=>h==K?h:turn(h,RH[f]));return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -14 216 214">${v}</svg>`})();
 const LV=100,TOTAL=Object.keys(SP).length;
-window.MONS={SP,TYPE,adv,monSvg,LV,TOTAL};
+const MV=1,url=n=>`m/${n}.webp?v=${MV}`,pic=(k,r)=>k+(r?'_r':''),monSvg=(k,r)=>`<img class="mi" alt="" draggable="false" src="${url(pic(k,r))}" onerror="MONS.fix(this,'${k}',${r?1:0})">`,fix=(e,k,r)=>{e.onerror=null;e.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(monRaw(k,r))};
+window.MONS={SP,TYPE,adv,monSvg,monRaw,url,pic,fix,LV,TOTAL};
 }
