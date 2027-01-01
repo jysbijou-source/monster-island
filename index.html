@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#ffcf33">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="hunt.css?v=10">
+<link rel="stylesheet" href="hunt.css?v=11">
 <style>
 :root{color-scheme:light dark;--y:#ffcf33;--b:#2f55f0;--ink:#1d1a38;--card:#fff;--red:#ff5a3c;--ok:#0c8a55;--no:#c9341a;--line:#1d1a3826}
 *{box-sizing:border-box;min-width:0}
@@ -145,15 +145,15 @@ label{font-size:15px;display:block;margin-bottom:4px}
 </style>
 <div id="dbar"><b>시연 중</b><span>기록에 남지 않아요</span><button>끝내기</button></div>
 <main id="app"></main>
-<script src="scene.js?v=10"></script>
-<script src="config.js?v=10"></script>
-<script src="cloud.js?v=10"></script>
-<script src="questions.js?v=10"></script>
-<script src="hard.js?v=10"></script>
-<script src="think.js?v=10"></script>
-<script src="answer.js?v=10"></script>
-<script src="mons.js?v=10"></script>
-<script src="hunt.js?v=10"></script>
+<script src="scene.js?v=11"></script>
+<script src="config.js?v=11"></script>
+<script src="cloud.js?v=11"></script>
+<script src="questions.js?v=11"></script>
+<script src="hard.js?v=11"></script>
+<script src="think.js?v=11"></script>
+<script src="answer.js?v=11"></script>
+<script src="mons.js?v=11"></script>
+<script src="hunt.js?v=11"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -313,10 +313,10 @@ rep(){const sess=plays(S.g);const g=S.g,d=D[g],now=Date.now(),days=[...Array(7)]
  ${pinf===1?`<form data-f="pin" style="margin-bottom:16px"><label for="p1">새 비밀번호 (숫자 4~8자리)</label><input id="p1" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><label for="p2" style="margin-top:10px">한 번 더 입력</label><input id="p2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div class="row" style="justify-content:start;margin-top:10px"><button class="go sm">바꾸기</button><button type="button" data-a="pin0">취소</button></div></form>`:`<button style="border:2px solid var(--line);margin:0 8px 8px 0" data-a="pin1">부모님 비밀번호 바꾸기</button>`}<p role="status" style="font-size:15px">${pmsg}</p>
  ${S.rs?`<p><b>${esc(d.name.v)}의 별, 친구, 동전, 기록이 모두 지워져요.</b></p><div class="row" style="justify-content:start;margin-top:10px"><button class="go" data-a="reset">모두 지우기</button><button data-a="rs0">취소</button></div>`:`<button style="border:2px solid var(--line)" data-a="rs1">기록 처음부터 시작</button>`}${window.famOut?`<button style="border:2px solid var(--line);margin:8px 0 0 8px" data-a="out">이 기기에서 가족 로그아웃</button>`:''}</div></div></div>`}
 };
-const DEMO=[['new','처음부터','첫 파트너 고르기'],['e1','첫 진화','한 번 이기면 진화'],['e2','마지막 진화','한 번 이기면 진화'],['leg','전설 괴물','해태와 삼족오가 바로 옆에']];
-function demoD(g,k){const hp=m=>({...m,xp:0,hp:MONS.SP[m.k].s[0]+m.lv*5}),T={e1:[['wolf',8],['turtle',7],['drake',7]],e2:[[g==1?'wolf2':'drake2',16],['hawk',12],['deer',7]],leg:[['drake3',18],['wolf3',18],['deer3',17]]}[k],o={1:blank(1),4:blank(4),7:blank(7)};
+const DEMO=[['new','처음부터','첫 파트너 고르기'],['e1','첫 진화','한 번 이기면 진화'],['e2','마지막 진화','한 번 이기면 진화'],['leg','전설 괴물','해태와 삼족오가 바로 옆에'],['r2','둘째 지역','얼음 화산에서 시작']];
+function demoD(g,k){const hp=m=>({...m,xp:0,hp:MONS.SP[m.k].s[0]+m.lv*5}),T={e1:[['wolf',8],['turtle',7],['drake',7]],e2:[[g==1?'wolf2':'drake2',16],['hawk',12],['deer',7]],leg:[['drake3',18],['wolf3',18],['deer3',17]],r2:[['wolf3',30],['drake3',30],['turtle2',29]]}[k],o={1:blank(1),4:blank(4),7:blank(7)};
  for(const i of[1,4,7]){o[i].name={v:gq(i)+'학년 시연',t:1};o[i].earn={demo:{v:500,t:Date.now()}};o[i].lv=JSON.parse(JSON.stringify(D[i].lv))}
- if(T)o[g].hunt={team:T.map(([k,lv])=>hp({k,lv})),box:[],orb:40,dex:Object.fromEntries(T.flatMap(([k])=>[k,k.replace(/\d/,''),...(k.endsWith('3')?[k.replace('3','2')]:[])]).map(k=>[k,1])),ch:{},boss:k=='leg'?1:0,run:{},t:1,...(k=='leg'?{fl:1}:{})};return o}
+ if(T)o[g].hunt={team:T.map(([k,lv])=>hp({k,lv})),box:[],orb:40,dex:Object.fromEntries(T.flatMap(([k])=>[k,k.replace(/\d/,''),...(k.endsWith('3')?[k.replace('3','2')]:[])]).map(k=>[k,1])),ch:{},boss:k=='leg'||k=='r2'?1:0,rg:k=='r2'?2:1,run:{},t:1,...(k=='leg'?{fl:1}:{})};return o}
 // 기록을 한 번 앉아서 한 덩어리로 묶음 (5분 넘게 쉬면 새 덩어리)
 function plays(g){const L=[];let c;for(const x of D[g].log){const e=x.t+x.s*1000;if(!c||x.t-c.e>3e5)L.push(c={t:x.t,e,L:[]});c.L.push(x);c.e=Math.max(c.e,e)}
  const hm=t=>new Date(t).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'}),nm=u=>byId[u]?.s||(u.startsWith('s:')?u.slice(2):u=='g:hunt'?'괴물 사냥꾼':u=='rv'?'다시 풀기':'');
