@@ -48,3 +48,4 @@
 #hunt .an button,#hunt .ol button{font-family:"Noto Sans KR",sans-serif}#hunt .aw button:disabled{filter:none}#hunt .aw button{border-radius:10px}#hunt .ms{color:#c9341a;text-align:center!important;font-size:24px}#hunt .ex .hbtn{font-size:21px;padding:10px 18px}#hunt .eng em.co{background:#ff7a1a;margin-left:6px}#hunt .fa.miss{animation:mis .5s}@keyframes mis{40%{transform:translate(20%,0) rotate(14deg)}70%{transform:translate(12%,6%) rotate(-8deg)}}
 @media(min-width:700px) and (min-height:760px){#hunt .aw .ol button{font-size:27px;min-height:78px}#hunt .aw .kp button{min-height:72px;font-size:34px}}
 #hunt .rr{color:#ffd84a;font-style:normal;margin-right:4px}#hunt .dex .lgd{outline:3px solid #ffd84a;outline-offset:-3px}
+#hunt .rgb{display:block;width:100%;margin-top:10px}#hunt .rgb small{display:block;font:700 15px "Noto Sans KR",sans-serif;color:#a33a10}
